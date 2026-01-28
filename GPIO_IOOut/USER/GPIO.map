@@ -1,0 +1,592 @@
+Component: ARM Compiler 5.06 update 5 (build 528) Tool: armlink [4d35e2]
+
+==============================================================================
+
+Section Cross References
+
+    main.o(.text) refers to mh210x_usart.o(.text) for USART_GetFlagStatus
+    main.o(.text) refers to mh210x_rcc.o(.text) for RCC_GetClocksFreq
+    main.o(.text) refers to delay.o(.text) for Delay_Init
+    main.o(.text) refers to rs485.o(.text) for RS485_Configuration
+    main.o(.text) refers to radar.o(.text) for Radar_Configuration
+    main.o(.text) refers to memseta.o(.text) for __aeabi_memclr
+    main.o(.text) refers to rs485.o(.data) for DEVICE_ID
+    main.o(.text) refers to radar.o(.data) for USART2_Rx_Flag_Response
+    main.o(.text) refers to radar.o(.bss) for USART2_Rx_Buf_Response
+    main.o(.text) refers to rs485.o(.bss) for rs485_rx_buf
+    system_mh210x.o(.text) refers to system_mh210x.o(.data) for SystemCoreClock
+    delay.o(.text) refers to misc.o(.text) for SysTick_CLKSourceConfig
+    delay.o(.text) refers to system_mh210x.o(.data) for SystemCoreClock
+    delay.o(.text) refers to delay.o(.data) for UsNumber
+    radar.o(.text) refers to mh210x_rcc.o(.text) for RCC_APB2PeriphClockCmd
+    radar.o(.text) refers to mh210x_gpio.o(.text) for GPIO_Init
+    radar.o(.text) refers to mh210x_usart.o(.text) for USART_Init
+    radar.o(.text) refers to misc.o(.text) for NVIC_Init
+    radar.o(.text) refers to memseta.o(.text) for __aeabi_memclr
+    radar.o(.text) refers to delay.o(.text) for Delay_Us
+    radar.o(.text) refers to strlen.o(.text) for strlen
+    radar.o(.text) refers to radar.o(.data) for g_radar_state
+    radar.o(.text) refers to radar.o(.bss) for cmd_buff
+    radar.o(.text) refers to rs485.o(.text) for rs485_send_resp
+    rs485.o(.text) refers to mh210x_rcc.o(.text) for RCC_APB2PeriphClockCmd
+    rs485.o(.text) refers to mh210x_gpio.o(.text) for GPIO_Init
+    rs485.o(.text) refers to mh210x_usart.o(.text) for USART_Init
+    rs485.o(.text) refers to misc.o(.text) for NVIC_Init
+    rs485.o(.text) refers to memseta.o(.text) for __aeabi_memclr4
+    rs485.o(.text) refers to memcpya.o(.text) for __aeabi_memcpy
+    rs485.o(.text) refers to radar.o(.text) for Radar_SendCMD
+    rs485.o(.text) refers to rs485.o(.data) for rs485_rx_len
+    rs485.o(.text) refers to rs485.o(.bss) for rs485_rx_buf
+    rs485.o(.text) refers to radar.o(.data) for has_presence_resp
+    startup_mh210x.o(RESET) refers to startup_mh210x.o(STACK) for __initial_sp
+    startup_mh210x.o(RESET) refers to startup_mh210x.o(.text) for Reset_Handler
+    startup_mh210x.o(RESET) refers to mh210x_it.o(.text) for NMI_Handler
+    startup_mh210x.o(RESET) refers to rs485.o(.text) for USART1_IRQHandler
+    startup_mh210x.o(RESET) refers to radar.o(.text) for USART2_IRQHandler
+    startup_mh210x.o(.text) refers to system_mh210x.o(.text) for SystemInit
+    startup_mh210x.o(.text) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    mh210x_rcc.o(.text) refers to mh210x_rcc.o(.data) for APBAHBPrescTable
+    mh210x_gpio.o(.text) refers to mh210x_rcc.o(.text) for RCC_APB2PeriphResetCmd
+    mh210x_usart.o(.text) refers to mh210x_rcc.o(.text) for RCC_APB2PeriphResetCmd
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry8b.o(.ARM.Collect$$$$0000000A) for _main_cpp_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry9a.o(.ARM.Collect$$$$0000000B) for _main_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry5.o(.ARM.Collect$$$$00000004) for _main_scatterload
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry2.o(.ARM.Collect$$$$00000001) for _main_stk
+    entry2.o(.ARM.Collect$$$$00000001) refers to entry2.o(.ARM.Collect$$$$00002712) for __lit__00000000
+    entry2.o(.ARM.Collect$$$$00002712) refers to startup_mh210x.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to startup_mh210x.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    entry5.o(.ARM.Collect$$$$00000004) refers to init.o(.text) for __scatterload
+    entry9a.o(.ARM.Collect$$$$0000000B) refers to main.o(.text) for main
+    entry9b.o(.ARM.Collect$$$$0000000C) refers to main.o(.text) for main
+    init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
+
+
+==============================================================================
+
+Removing Unused input sections from the image.
+
+    Removing main.o(.rev16_text), (4 bytes).
+    Removing main.o(.revsh_text), (4 bytes).
+    Removing mh210x_it.o(.rev16_text), (4 bytes).
+    Removing mh210x_it.o(.revsh_text), (4 bytes).
+    Removing system_mh210x.o(.rev16_text), (4 bytes).
+    Removing system_mh210x.o(.revsh_text), (4 bytes).
+    Removing delay.o(.rev16_text), (4 bytes).
+    Removing delay.o(.revsh_text), (4 bytes).
+    Removing radar.o(.rev16_text), (4 bytes).
+    Removing radar.o(.revsh_text), (4 bytes).
+    Removing rs485.o(.rev16_text), (4 bytes).
+    Removing rs485.o(.revsh_text), (4 bytes).
+    Removing core_cm3.o(.emb_text), (32 bytes).
+    Removing startup_mh210x.o(HEAP), (4096 bytes).
+    Removing misc.o(.rev16_text), (4 bytes).
+    Removing misc.o(.revsh_text), (4 bytes).
+    Removing mh210x_rcc.o(.rev16_text), (4 bytes).
+    Removing mh210x_rcc.o(.revsh_text), (4 bytes).
+    Removing mh210x_gpio.o(.rev16_text), (4 bytes).
+    Removing mh210x_gpio.o(.revsh_text), (4 bytes).
+    Removing mh210x_usart.o(.rev16_text), (4 bytes).
+    Removing mh210x_usart.o(.revsh_text), (4 bytes).
+
+22 unused section(s) (total 4208 bytes) removed from the image.
+
+==============================================================================
+
+Image Symbol Table
+
+    Local Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memset.c         0x00000000   Number         0  memseta.o ABSOLUTE
+    ../clib/microlib/string/strlen.c         0x00000000   Number         0  strlen.o ABSOLUTE
+    ..\..\Libraries\CORE\core_cm3.c          0x00000000   Number         0  core_cm3.o ABSOLUTE
+    ..\..\Libraries\CORE\startup_mh210x.s    0x00000000   Number         0  startup_mh210x.o ABSOLUTE
+    ..\..\Libraries\MH210xLib\src\mh210x_gpio.c 0x00000000   Number         0  mh210x_gpio.o ABSOLUTE
+    ..\..\Libraries\MH210xLib\src\mh210x_rcc.c 0x00000000   Number         0  mh210x_rcc.o ABSOLUTE
+    ..\..\Libraries\MH210xLib\src\mh210x_usart.c 0x00000000   Number         0  mh210x_usart.o ABSOLUTE
+    ..\..\Libraries\MH210xLib\src\misc.c     0x00000000   Number         0  misc.o ABSOLUTE
+    ..\..\Libraries\MH210xLib\src\system_mh210x.c 0x00000000   Number         0  system_mh210x.o ABSOLUTE
+    ..\SYSTEM\RS485\RS485.c                  0x00000000   Number         0  rs485.o ABSOLUTE
+    ..\SYSTEM\delay\delay.c                  0x00000000   Number         0  delay.o ABSOLUTE
+    ..\SYSTEM\radar\radar.c                  0x00000000   Number         0  radar.o ABSOLUTE
+    ..\\..\\Libraries\\CORE\\core_cm3.c      0x00000000   Number         0  core_cm3.o ABSOLUTE
+    ..\\..\\Libraries\\MH210xLib\\src\\mh210x_gpio.c 0x00000000   Number         0  mh210x_gpio.o ABSOLUTE
+    ..\\..\\Libraries\\MH210xLib\\src\\mh210x_rcc.c 0x00000000   Number         0  mh210x_rcc.o ABSOLUTE
+    ..\\..\\Libraries\\MH210xLib\\src\\mh210x_usart.c 0x00000000   Number         0  mh210x_usart.o ABSOLUTE
+    ..\\..\\Libraries\\MH210xLib\\src\\misc.c 0x00000000   Number         0  misc.o ABSOLUTE
+    ..\\..\\Libraries\\MH210xLib\\src\\system_mh210x.c 0x00000000   Number         0  system_mh210x.o ABSOLUTE
+    ..\\SYSTEM\\RS485\\RS485.c               0x00000000   Number         0  rs485.o ABSOLUTE
+    ..\\SYSTEM\\delay\\delay.c               0x00000000   Number         0  delay.o ABSOLUTE
+    ..\\SYSTEM\\radar\\radar.c               0x00000000   Number         0  radar.o ABSOLUTE
+    dc.s                                     0x00000000   Number         0  dc.o ABSOLUTE
+    handlers.s                               0x00000000   Number         0  handlers.o ABSOLUTE
+    init.s                                   0x00000000   Number         0  init.o ABSOLUTE
+    main.c                                   0x00000000   Number         0  main.o ABSOLUTE
+    main.c                                   0x00000000   Number         0  main.o ABSOLUTE
+    mh210x_it.c                              0x00000000   Number         0  mh210x_it.o ABSOLUTE
+    mh210x_it.c                              0x00000000   Number         0  mh210x_it.o ABSOLUTE
+    RESET                                    0x08000000   Section      544  startup_mh210x.o(RESET)
+    .ARM.Collect$$$$00000000                 0x08000220   Section        0  entry.o(.ARM.Collect$$$$00000000)
+    .ARM.Collect$$$$00000001                 0x08000220   Section        4  entry2.o(.ARM.Collect$$$$00000001)
+    .ARM.Collect$$$$00000004                 0x08000224   Section        4  entry5.o(.ARM.Collect$$$$00000004)
+    .ARM.Collect$$$$00000008                 0x08000228   Section        0  entry7b.o(.ARM.Collect$$$$00000008)
+    .ARM.Collect$$$$0000000A                 0x08000228   Section        0  entry8b.o(.ARM.Collect$$$$0000000A)
+    .ARM.Collect$$$$0000000B                 0x08000228   Section        8  entry9a.o(.ARM.Collect$$$$0000000B)
+    .ARM.Collect$$$$0000000D                 0x08000230   Section        0  entry10a.o(.ARM.Collect$$$$0000000D)
+    .ARM.Collect$$$$0000000F                 0x08000230   Section        0  entry11a.o(.ARM.Collect$$$$0000000F)
+    .ARM.Collect$$$$00002712                 0x08000230   Section        4  entry2.o(.ARM.Collect$$$$00002712)
+    __lit__00000000                          0x08000230   Data           4  entry2.o(.ARM.Collect$$$$00002712)
+    .text                                    0x08000234   Section        0  main.o(.text)
+    .text                                    0x08000344   Section        0  mh210x_it.o(.text)
+    .text                                    0x08000360   Section        0  system_mh210x.o(.text)
+    SetSysClockTo72                          0x08000361   Thumb Code   214  system_mh210x.o(.text)
+    SetSysClock                              0x08000437   Thumb Code     8  system_mh210x.o(.text)
+    .text                                    0x08000550   Section        0  delay.o(.text)
+    .text                                    0x08000624   Section        0  radar.o(.text)
+    is_frame_head                            0x08000625   Thumb Code    18  radar.o(.text)
+    .text                                    0x08000b48   Section        0  rs485.o(.text)
+    .text                                    0x08001020   Section       44  startup_mh210x.o(.text)
+    .text                                    0x0800104c   Section        0  misc.o(.text)
+    .text                                    0x08001128   Section        0  mh210x_rcc.o(.text)
+    .text                                    0x0800150c   Section        0  mh210x_gpio.o(.text)
+    .text                                    0x080018c0   Section        0  mh210x_usart.o(.text)
+    .text                                    0x08001cda   Section        0  memcpya.o(.text)
+    .text                                    0x08001cfe   Section        0  memseta.o(.text)
+    .text                                    0x08001d22   Section        0  strlen.o(.text)
+    .text                                    0x08001d30   Section       36  init.o(.text)
+    i.__scatterload_copy                     0x08001d54   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x08001d62   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x08001d64   Section       14  handlers.o(i.__scatterload_zeroinit)
+    .data                                    0x20000000   Section       20  system_mh210x.o(.data)
+    .data                                    0x20000014   Section        4  delay.o(.data)
+    UsNumber                                 0x20000014   Data           1  delay.o(.data)
+    MsNumber                                 0x20000016   Data           2  delay.o(.data)
+    .data                                    0x20000018   Section       25  radar.o(.data)
+    prev_rx_data                             0x2000001b   Data           1  radar.o(.data)
+    .data                                    0x20000034   Section        8  rs485.o(.data)
+    .data                                    0x2000003c   Section       20  mh210x_rcc.o(.data)
+    APBAHBPrescTable                         0x2000003c   Data          16  mh210x_rcc.o(.data)
+    ADCPrescTable                            0x2000004c   Data           4  mh210x_rcc.o(.data)
+    .bss                                     0x20000050   Section      480  radar.o(.bss)
+    parse_result                             0x200000d0   Data          64  radar.o(.bss)
+    .bss                                     0x20000230   Section       64  rs485.o(.bss)
+    STACK                                    0x20000270   Section     4096  startup_mh210x.o(STACK)
+
+    Global Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    BuildAttributes$$THM_ISAv4$P$D$K$B$S$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$~SHL$OSPACE$EBA8$MICROLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    __ARM_use_no_argv                        0x00000000   Number         0  main.o ABSOLUTE
+    __cpp_initialize__aeabi_                  - Undefined Weak Reference
+    __cxa_finalize                            - Undefined Weak Reference
+    __decompress                              - Undefined Weak Reference
+    _clock_init                               - Undefined Weak Reference
+    _microlib_exit                            - Undefined Weak Reference
+    __Vectors_Size                           0x00000220   Number         0  startup_mh210x.o ABSOLUTE
+    __Vectors                                0x08000000   Data           4  startup_mh210x.o(RESET)
+    __Vectors_End                            0x08000220   Data           0  startup_mh210x.o(RESET)
+    __main                                   0x08000221   Thumb Code     0  entry.o(.ARM.Collect$$$$00000000)
+    _main_stk                                0x08000221   Thumb Code     0  entry2.o(.ARM.Collect$$$$00000001)
+    _main_scatterload                        0x08000225   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    __main_after_scatterload                 0x08000229   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    _main_clock                              0x08000229   Thumb Code     0  entry7b.o(.ARM.Collect$$$$00000008)
+    _main_cpp_init                           0x08000229   Thumb Code     0  entry8b.o(.ARM.Collect$$$$0000000A)
+    _main_init                               0x08000229   Thumb Code     0  entry9a.o(.ARM.Collect$$$$0000000B)
+    __rt_final_cpp                           0x08000231   Thumb Code     0  entry10a.o(.ARM.Collect$$$$0000000D)
+    __rt_final_exit                          0x08000231   Thumb Code     0  entry11a.o(.ARM.Collect$$$$0000000F)
+    SER_PutChar                              0x08000235   Thumb Code    30  main.o(.text)
+    fputc                                    0x08000253   Thumb Code    24  main.o(.text)
+    main                                     0x0800026b   Thumb Code   174  main.o(.text)
+    NMI_Handler                              0x08000345   Thumb Code     2  mh210x_it.o(.text)
+    HardFault_Handler                        0x08000347   Thumb Code     4  mh210x_it.o(.text)
+    MemManage_Handler                        0x0800034b   Thumb Code     4  mh210x_it.o(.text)
+    BusFault_Handler                         0x0800034f   Thumb Code     4  mh210x_it.o(.text)
+    UsageFault_Handler                       0x08000353   Thumb Code     4  mh210x_it.o(.text)
+    SVC_Handler                              0x08000357   Thumb Code     2  mh210x_it.o(.text)
+    DebugMon_Handler                         0x08000359   Thumb Code     2  mh210x_it.o(.text)
+    PendSV_Handler                           0x0800035b   Thumb Code     2  mh210x_it.o(.text)
+    SysTick_Handler                          0x0800035d   Thumb Code     2  mh210x_it.o(.text)
+    SystemInit                               0x0800043f   Thumb Code    78  system_mh210x.o(.text)
+    SystemCoreClockUpdate                    0x0800048d   Thumb Code   160  system_mh210x.o(.text)
+    Delay_Init                               0x08000551   Thumb Code    50  delay.o(.text)
+    Delay_Us                                 0x08000583   Thumb Code    72  delay.o(.text)
+    Delay_Ms                                 0x080005cb   Thumb Code    72  delay.o(.text)
+    Radar_Configuration                      0x08000637   Thumb Code   154  radar.o(.text)
+    Radar_Send                               0x080006d1   Thumb Code    42  radar.o(.text)
+    Radar_SendCMD                            0x080006fb   Thumb Code   278  radar.o(.text)
+    USART2_IRQHandler                        0x08000811   Thumb Code   240  radar.o(.text)
+    Radar_ResetRxState                       0x08000901   Thumb Code    28  radar.o(.text)
+    Radar_SendByte                           0x0800091d   Thumb Code    34  radar.o(.text)
+    Radar_SendArray                          0x0800093f   Thumb Code    32  radar.o(.text)
+    Radar_SendString                         0x0800095f   Thumb Code    44  radar.o(.text)
+    Radar_CheckValidResponse                 0x0800098b   Thumb Code   132  radar.o(.text)
+    radar_resp_to_485_resp                   0x08000a0f   Thumb Code   276  radar.o(.text)
+    Radar_GetParseResult                     0x08000b23   Thumb Code     4  radar.o(.text)
+    RS485_Configuration                      0x08000b49   Thumb Code   164  rs485.o(.text)
+    RS485_SendByte                           0x08000bed   Thumb Code    28  rs485.o(.text)
+    RS485_SendArray                          0x08000c09   Thumb Code    72  rs485.o(.text)
+    USART1_IRQHandler                        0x08000c51   Thumb Code   168  rs485.o(.text)
+    rs485_calc_sum                           0x08000cf9   Thumb Code    28  rs485.o(.text)
+    rs485_send_resp                          0x08000d15   Thumb Code   106  rs485.o(.text)
+    rs485_parse_cmd                          0x08000d7f   Thumb Code   398  rs485.o(.text)
+    Radar_heartbeat                          0x08000f0d   Thumb Code   168  rs485.o(.text)
+    heartbeat_send                           0x08000fb5   Thumb Code   100  rs485.o(.text)
+    BOOT_RAM                                 0x08001021   Thumb Code     8  startup_mh210x.o(.text)
+    Reset_Handler                            0x08001029   Thumb Code     8  startup_mh210x.o(.text)
+    ADC1_2_IRQHandler                        0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    ADC3_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    CAN1_RX1_IRQHandler                      0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    CAN1_SCE_IRQHandler                      0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    DMA1_Channel1_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    DMA1_Channel2_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    DMA1_Channel3_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    DMA1_Channel4_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    DMA1_Channel5_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    DMA1_Channel6_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    DMA1_Channel7_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    DMA2_Channel1_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    DMA2_Channel2_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    DMA2_Channel3_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    DMA2_Channel4_5_IRQHandler               0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    EXTI0_IRQHandler                         0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    EXTI15_10_IRQHandler                     0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    EXTI1_IRQHandler                         0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    EXTI2_IRQHandler                         0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    EXTI3_IRQHandler                         0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    EXTI4_IRQHandler                         0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    EXTI9_5_IRQHandler                       0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    FLASH_IRQHandler                         0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    FSMC_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    I2C1_ER_IRQHandler                       0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    I2C1_EV_IRQHandler                       0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    I2C2_ER_IRQHandler                       0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    I2C2_EV_IRQHandler                       0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    PVD_IRQHandler                           0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    RCC_IRQHandler                           0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    RNG_IRQHandler                           0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    RTCAlarm_IRQHandler                      0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    RTC_IRQHandler                           0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    SDIO_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    SENSOR_IRQHandler                        0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    SPI1_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    SPI2_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    SPI3_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    SYMC_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TAMPER_IRQHandler                        0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM1_BRK_TIM9_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM1_CC_IRQHandler                       0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM1_TRG_COM_TIM11_IRQHandler            0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM1_UP_TIM10_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM2_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM3_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM4_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM5_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM6_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM7_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM8_BRK_TIM12_IRQHandler                0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM8_CC_IRQHandler                       0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM8_TRG_COM_TIM14_IRQHandler            0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    TIM8_UP_TIM13_IRQHandler                 0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    UART4_IRQHandler                         0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    UART5_IRQHandler                         0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    USART3_IRQHandler                        0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    USBWakeUp_IRQHandler                     0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    USB_HP_CAN1_TX_IRQHandler                0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    USB_LP_CAN1_RX0_IRQHandler               0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    WWDG_IRQHandler                          0x08001043   Thumb Code     0  startup_mh210x.o(.text)
+    NVIC_PriorityGroupConfig                 0x0800104d   Thumb Code    10  misc.o(.text)
+    NVIC_Init                                0x08001057   Thumb Code   100  misc.o(.text)
+    NVIC_SetVectorTable                      0x080010bb   Thumb Code    14  misc.o(.text)
+    NVIC_SystemLPConfig                      0x080010c9   Thumb Code    34  misc.o(.text)
+    SysTick_CLKSourceConfig                  0x080010eb   Thumb Code    40  misc.o(.text)
+    RCC_DeInit                               0x08001129   Thumb Code    64  mh210x_rcc.o(.text)
+    RCC_HSEConfig                            0x08001169   Thumb Code    70  mh210x_rcc.o(.text)
+    RCC_GetFlagStatus                        0x080011af   Thumb Code    56  mh210x_rcc.o(.text)
+    RCC_WaitForHSEStartUp                    0x080011e7   Thumb Code    56  mh210x_rcc.o(.text)
+    RCC_AdjustHSICalibrationValue            0x0800121f   Thumb Code    20  mh210x_rcc.o(.text)
+    RCC_HSICmd                               0x08001233   Thumb Code     6  mh210x_rcc.o(.text)
+    RCC_PLLConfig                            0x08001239   Thumb Code    24  mh210x_rcc.o(.text)
+    RCC_PLLCmd                               0x08001251   Thumb Code     6  mh210x_rcc.o(.text)
+    RCC_SYSCLKConfig                         0x08001257   Thumb Code    18  mh210x_rcc.o(.text)
+    RCC_GetSYSCLKSource                      0x08001269   Thumb Code    10  mh210x_rcc.o(.text)
+    RCC_HCLKConfig                           0x08001273   Thumb Code    18  mh210x_rcc.o(.text)
+    RCC_PCLK1Config                          0x08001285   Thumb Code    18  mh210x_rcc.o(.text)
+    RCC_PCLK2Config                          0x08001297   Thumb Code    20  mh210x_rcc.o(.text)
+    RCC_ITConfig                             0x080012ab   Thumb Code    26  mh210x_rcc.o(.text)
+    RCC_USBCLKConfig                         0x080012c5   Thumb Code    22  mh210x_rcc.o(.text)
+    RCC_ADCCLKConfig                         0x080012db   Thumb Code    20  mh210x_rcc.o(.text)
+    RCC_LSEConfig                            0x080012ef   Thumb Code    50  mh210x_rcc.o(.text)
+    RCC_LSICmd                               0x08001321   Thumb Code     6  mh210x_rcc.o(.text)
+    RCC_RTCCLKConfig                         0x08001327   Thumb Code    12  mh210x_rcc.o(.text)
+    RCC_RTCCLKCmd                            0x08001333   Thumb Code     8  mh210x_rcc.o(.text)
+    RCC_GetClocksFreq                        0x0800133b   Thumb Code   214  mh210x_rcc.o(.text)
+    RCC_AHBPeriphClockCmd                    0x08001411   Thumb Code    26  mh210x_rcc.o(.text)
+    RCC_APB2PeriphClockCmd                   0x0800142b   Thumb Code    26  mh210x_rcc.o(.text)
+    RCC_APB1PeriphClockCmd                   0x08001445   Thumb Code    26  mh210x_rcc.o(.text)
+    RCC_APB2PeriphResetCmd                   0x0800145f   Thumb Code    26  mh210x_rcc.o(.text)
+    RCC_APB1PeriphResetCmd                   0x08001479   Thumb Code    26  mh210x_rcc.o(.text)
+    RCC_BackupResetCmd                       0x08001493   Thumb Code     8  mh210x_rcc.o(.text)
+    RCC_ClockSecuritySystemCmd               0x0800149b   Thumb Code     6  mh210x_rcc.o(.text)
+    RCC_MCOConfig                            0x080014a1   Thumb Code    24  mh210x_rcc.o(.text)
+    RCC_ClearFlag                            0x080014b9   Thumb Code    14  mh210x_rcc.o(.text)
+    RCC_GetITStatus                          0x080014c7   Thumb Code    20  mh210x_rcc.o(.text)
+    RCC_ClearITPendingBit                    0x080014db   Thumb Code     6  mh210x_rcc.o(.text)
+    GPIO_DeInit                              0x0800150d   Thumb Code   172  mh210x_gpio.o(.text)
+    GPIO_AFIODeInit                          0x080015b9   Thumb Code    20  mh210x_gpio.o(.text)
+    GPIO_Init                                0x080015cd   Thumb Code   278  mh210x_gpio.o(.text)
+    GPIO_StructInit                          0x080016e3   Thumb Code    16  mh210x_gpio.o(.text)
+    GPIO_ReadInputDataBit                    0x080016f3   Thumb Code    18  mh210x_gpio.o(.text)
+    GPIO_ReadInputData                       0x08001705   Thumb Code     8  mh210x_gpio.o(.text)
+    GPIO_ReadOutputDataBit                   0x0800170d   Thumb Code    18  mh210x_gpio.o(.text)
+    GPIO_ReadOutputData                      0x0800171f   Thumb Code     8  mh210x_gpio.o(.text)
+    GPIO_SetBits                             0x08001727   Thumb Code     4  mh210x_gpio.o(.text)
+    GPIO_ResetBits                           0x0800172b   Thumb Code     4  mh210x_gpio.o(.text)
+    GPIO_WriteBit                            0x0800172f   Thumb Code    10  mh210x_gpio.o(.text)
+    GPIO_Write                               0x08001739   Thumb Code     4  mh210x_gpio.o(.text)
+    GPIO_PinLockConfig                       0x0800173d   Thumb Code    18  mh210x_gpio.o(.text)
+    GPIO_EventOutputConfig                   0x0800174f   Thumb Code    26  mh210x_gpio.o(.text)
+    GPIO_EventOutputCmd                      0x08001769   Thumb Code     6  mh210x_gpio.o(.text)
+    GPIO_PinRemapConfig                      0x0800176f   Thumb Code   138  mh210x_gpio.o(.text)
+    GPIO_PinRemapConfigUser                  0x080017f9   Thumb Code    50  mh210x_gpio.o(.text)
+    GPIO_EXTILineConfig                      0x0800182b   Thumb Code    66  mh210x_gpio.o(.text)
+    GPIO_ETH_MediaInterfaceConfig            0x0800186d   Thumb Code     8  mh210x_gpio.o(.text)
+    GPIO_ForcePuPdCmd                        0x08001875   Thumb Code    18  mh210x_gpio.o(.text)
+    GPIO_ForcePullUpConfig                   0x08001887   Thumb Code     8  mh210x_gpio.o(.text)
+    GPIO_ForceDropDownConfig                 0x0800188f   Thumb Code    14  mh210x_gpio.o(.text)
+    USART_DeInit                             0x080018c1   Thumb Code   134  mh210x_usart.o(.text)
+    USART_Init                               0x08001947   Thumb Code   230  mh210x_usart.o(.text)
+    USART_StructInit                         0x08001a2d   Thumb Code    24  mh210x_usart.o(.text)
+    USART_ClockInit                          0x08001a45   Thumb Code    34  mh210x_usart.o(.text)
+    USART_ClockStructInit                    0x08001a67   Thumb Code    12  mh210x_usart.o(.text)
+    USART_Cmd                                0x08001a73   Thumb Code    24  mh210x_usart.o(.text)
+    USART_ITConfig                           0x08001a8b   Thumb Code    74  mh210x_usart.o(.text)
+    USART_DMACmd                             0x08001ad5   Thumb Code    18  mh210x_usart.o(.text)
+    USART_SetAddress                         0x08001ae7   Thumb Code    18  mh210x_usart.o(.text)
+    USART_WakeUpConfig                       0x08001af9   Thumb Code    18  mh210x_usart.o(.text)
+    USART_ReceiverWakeUpCmd                  0x08001b0b   Thumb Code    24  mh210x_usart.o(.text)
+    USART_LINBreakDetectLengthConfig         0x08001b23   Thumb Code    18  mh210x_usart.o(.text)
+    USART_LINCmd                             0x08001b35   Thumb Code    24  mh210x_usart.o(.text)
+    USART_SendData                           0x08001b4d   Thumb Code     8  mh210x_usart.o(.text)
+    USART_ReceiveData                        0x08001b55   Thumb Code    10  mh210x_usart.o(.text)
+    USART_SendBreak                          0x08001b5f   Thumb Code    10  mh210x_usart.o(.text)
+    USART_SetGuardTime                       0x08001b69   Thumb Code    16  mh210x_usart.o(.text)
+    USART_SetPrescaler                       0x08001b79   Thumb Code    16  mh210x_usart.o(.text)
+    USART_SmartCardCmd                       0x08001b89   Thumb Code    24  mh210x_usart.o(.text)
+    USART_SmartCardNACKCmd                   0x08001ba1   Thumb Code    24  mh210x_usart.o(.text)
+    USART_HalfDuplexCmd                      0x08001bb9   Thumb Code    24  mh210x_usart.o(.text)
+    USART_OverSampling8Cmd                   0x08001bd1   Thumb Code    22  mh210x_usart.o(.text)
+    USART_OneBitMethodCmd                    0x08001be7   Thumb Code    24  mh210x_usart.o(.text)
+    USART_IrDAConfig                         0x08001bff   Thumb Code    18  mh210x_usart.o(.text)
+    USART_IrDACmd                            0x08001c11   Thumb Code    24  mh210x_usart.o(.text)
+    USART_GetFlagStatus                      0x08001c29   Thumb Code    26  mh210x_usart.o(.text)
+    USART_ClearFlag                          0x08001c43   Thumb Code    18  mh210x_usart.o(.text)
+    USART_GetITStatus                        0x08001c55   Thumb Code   104  mh210x_usart.o(.text)
+    USART_ClearITPendingBit                  0x08001cbd   Thumb Code    30  mh210x_usart.o(.text)
+    __aeabi_memcpy                           0x08001cdb   Thumb Code    36  memcpya.o(.text)
+    __aeabi_memcpy4                          0x08001cdb   Thumb Code     0  memcpya.o(.text)
+    __aeabi_memcpy8                          0x08001cdb   Thumb Code     0  memcpya.o(.text)
+    __aeabi_memset                           0x08001cff   Thumb Code    14  memseta.o(.text)
+    __aeabi_memset4                          0x08001cff   Thumb Code     0  memseta.o(.text)
+    __aeabi_memset8                          0x08001cff   Thumb Code     0  memseta.o(.text)
+    __aeabi_memclr                           0x08001d0d   Thumb Code     4  memseta.o(.text)
+    __aeabi_memclr4                          0x08001d0d   Thumb Code     0  memseta.o(.text)
+    __aeabi_memclr8                          0x08001d0d   Thumb Code     0  memseta.o(.text)
+    _memset$wrapper                          0x08001d11   Thumb Code    18  memseta.o(.text)
+    strlen                                   0x08001d23   Thumb Code    14  strlen.o(.text)
+    __scatterload                            0x08001d31   Thumb Code    28  init.o(.text)
+    __scatterload_rt2                        0x08001d31   Thumb Code     0  init.o(.text)
+    __scatterload_copy                       0x08001d55   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x08001d63   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x08001d65   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    Region$$Table$$Base                      0x08001d74   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08001d94   Number         0  anon$$obj.o(Region$$Table)
+    SystemCoreClock                          0x20000000   Data           4  system_mh210x.o(.data)
+    AHBPrescTable                            0x20000004   Data          16  system_mh210x.o(.data)
+    USART2_Rx_Len                            0x20000018   Data           2  radar.o(.data)
+    USART2_Rx_Flag                           0x2000001a   Data           1  radar.o(.data)
+    frame_len                                0x2000001c   Data           2  radar.o(.data)
+    USART2_Rx_Len_Active                     0x2000001e   Data           2  radar.o(.data)
+    USART2_Rx_Len_Response                   0x20000020   Data           2  radar.o(.data)
+    USART2_Rx_Flag_Active                    0x20000022   Data           1  radar.o(.data)
+    USART2_Rx_Flag_Response                  0x20000023   Data           1  radar.o(.data)
+    g_radar_state                            0x20000024   Data           1  radar.o(.data)
+    g_heartbeat_state                        0x20000025   Data           1  radar.o(.data)
+    g_expect_ctrl                            0x20000026   Data           1  radar.o(.data)
+    g_expect_cmd                             0x20000027   Data           1  radar.o(.data)
+    g_expect_data_len                        0x20000028   Data           1  radar.o(.data)
+    g_has_valid_response                     0x20000029   Data           1  radar.o(.data)
+    radar_presence                           0x2000002a   Data           1  radar.o(.data)
+    radar_fall                               0x2000002b   Data           1  radar.o(.data)
+    radar_reside                             0x2000002c   Data           1  radar.o(.data)
+    has_presence_resp                        0x2000002d   Data           1  radar.o(.data)
+    has_fall_resp                            0x2000002e   Data           1  radar.o(.data)
+    has_reside_resp                          0x2000002f   Data           1  radar.o(.data)
+    heartbeat                                0x20000030   Data           1  radar.o(.data)
+    rs485_rx_len                             0x20000034   Data           2  rs485.o(.data)
+    rs485_rx_flag                            0x20000036   Data           1  rs485.o(.data)
+    DEVICE_ID                                0x20000037   Data           1  rs485.o(.data)
+    heartbeat_timeout                        0x20000038   Data           4  rs485.o(.data)
+    USART2_Rx_Buf                            0x20000050   Data         128  radar.o(.bss)
+    cmd_buff                                 0x20000110   Data          32  radar.o(.bss)
+    USART2_Rx_Buf_Active                     0x20000130   Data         128  radar.o(.bss)
+    USART2_Rx_Buf_Response                   0x200001b0   Data         128  radar.o(.bss)
+    rs485_rx_buf                             0x20000230   Data          64  rs485.o(.bss)
+    __initial_sp                             0x20001270   Data           0  startup_mh210x.o(STACK)
+
+
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x08000221
+
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00001de4, Max: 0x00040000, ABSOLUTE)
+
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00001d94, Max: 0x00040000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x08000000   0x08000000   0x00000220   Data   RO          371    RESET               startup_mh210x.o
+    0x08000220   0x08000220   0x00000000   Code   RO          458  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x08000220   0x08000220   0x00000004   Code   RO          469    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x08000224   0x08000224   0x00000004   Code   RO          472    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x08000228   0x08000228   0x00000000   Code   RO          474    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x08000228   0x08000228   0x00000000   Code   RO          476    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x08000228   0x08000228   0x00000008   Code   RO          477    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x08000230   0x08000230   0x00000000   Code   RO          479    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x08000230   0x08000230   0x00000000   Code   RO          481    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x08000230   0x08000230   0x00000004   Code   RO          470    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x08000234   0x08000234   0x00000110   Code   RO            3    .text               main.o
+    0x08000344   0x08000344   0x0000001a   Code   RO          136    .text               mh210x_it.o
+    0x0800035e   0x0800035e   0x00000002   PAD
+    0x08000360   0x08000360   0x000001f0   Code   RO          245    .text               system_mh210x.o
+    0x08000550   0x08000550   0x000000d4   Code   RO          271    .text               delay.o
+    0x08000624   0x08000624   0x00000524   Code   RO          296    .text               radar.o
+    0x08000b48   0x08000b48   0x000004d8   Code   RO          333    .text               rs485.o
+    0x08001020   0x08001020   0x0000002c   Code   RO          372    .text               startup_mh210x.o
+    0x0800104c   0x0800104c   0x000000dc   Code   RO          378    .text               misc.o
+    0x08001128   0x08001128   0x000003e4   Code   RO          398    .text               mh210x_rcc.o
+    0x0800150c   0x0800150c   0x000003b4   Code   RO          420    .text               mh210x_gpio.o
+    0x080018c0   0x080018c0   0x0000041a   Code   RO          440    .text               mh210x_usart.o
+    0x08001cda   0x08001cda   0x00000024   Code   RO          461    .text               mc_w.l(memcpya.o)
+    0x08001cfe   0x08001cfe   0x00000024   Code   RO          463    .text               mc_w.l(memseta.o)
+    0x08001d22   0x08001d22   0x0000000e   Code   RO          465    .text               mc_w.l(strlen.o)
+    0x08001d30   0x08001d30   0x00000024   Code   RO          483    .text               mc_w.l(init.o)
+    0x08001d54   0x08001d54   0x0000000e   Code   RO          487    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x08001d62   0x08001d62   0x00000002   Code   RO          488    i.__scatterload_null  mc_w.l(handlers.o)
+    0x08001d64   0x08001d64   0x0000000e   Code   RO          489    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x08001d72   0x08001d72   0x00000002   PAD
+    0x08001d74   0x08001d74   0x00000020   Data   RO          485    Region$$Table       anon$$obj.o
+
+
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08001d94, Size: 0x00001270, Max: 0x0000c000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000   0x08001d94   0x00000014   Data   RW          246    .data               system_mh210x.o
+    0x20000014   0x08001da8   0x00000004   Data   RW          272    .data               delay.o
+    0x20000018   0x08001dac   0x00000019   Data   RW          298    .data               radar.o
+    0x20000031   0x08001dc5   0x00000003   PAD
+    0x20000034   0x08001dc8   0x00000008   Data   RW          335    .data               rs485.o
+    0x2000003c   0x08001dd0   0x00000014   Data   RW          399    .data               mh210x_rcc.o
+    0x20000050        -       0x000001e0   Zero   RW          297    .bss                radar.o
+    0x20000230        -       0x00000040   Zero   RW          334    .bss                rs485.o
+    0x20000270        -       0x00001000   Zero   RW          369    STACK               startup_mh210x.o
+
+
+==============================================================================
+
+Image component sizes
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+       212         18          0          4          0        995   delay.o
+       272         44          0          0          0     238649   main.o
+       948         36          0          0          0       6623   mh210x_gpio.o
+        26          0          0          0          0     233026   mh210x_it.o
+       996         44          0         20          0       8892   mh210x_rcc.o
+      1050         20          0          0          0       8436   mh210x_usart.o
+       220         22          0          0          0       1797   misc.o
+      1316        100          0         25        480       7270   radar.o
+      1240         78          0          8         64       4395   rs485.o
+        44          8        544          0       4096        828   startup_mh210x.o
+       496         36          0         20          0       1827   system_mh210x.o
+
+    ----------------------------------------------------------------------
+      6822        406        576         80       4640     512738   Object Totals
+         0          0         32          0          0          0   (incl. Generated)
+         2          0          0          3          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+         0          0          0          0          0          0   entry.o
+         0          0          0          0          0          0   entry10a.o
+         0          0          0          0          0          0   entry11a.o
+         8          4          0          0          0          0   entry2.o
+         4          0          0          0          0          0   entry5.o
+         0          0          0          0          0          0   entry7b.o
+         0          0          0          0          0          0   entry8b.o
+         8          4          0          0          0          0   entry9a.o
+        30          0          0          0          0          0   handlers.o
+        36          8          0          0          0         68   init.o
+        36          0          0          0          0         68   memcpya.o
+        36          0          0          0          0        108   memseta.o
+        14          0          0          0          0         68   strlen.o
+
+    ----------------------------------------------------------------------
+       174         16          0          0          0        312   Library Totals
+         2          0          0          0          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+
+       172         16          0          0          0        312   mc_w.l
+
+    ----------------------------------------------------------------------
+       174         16          0          0          0        312   Library Totals
+
+    ----------------------------------------------------------------------
+
+==============================================================================
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+
+      6996        422        576         80       4640     512422   Grand Totals
+      6996        422        576         80       4640     512422   ELF Image Totals
+      6996        422        576         80          0          0   ROM Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                 7572 (   7.39kB)
+    Total RW  Size (RW Data + ZI Data)              4720 (   4.61kB)
+    Total ROM Size (Code + RO Data + RW Data)       7652 (   7.47kB)
+
+==============================================================================
+

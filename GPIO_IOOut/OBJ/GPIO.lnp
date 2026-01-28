@@ -1,0 +1,17 @@
+--cpu Cortex-M3
+"..\obj\main.o"
+"..\obj\mh210x_it.o"
+"..\obj\system_mh210x.o"
+"..\obj\delay.o"
+"..\obj\radar.o"
+"..\obj\rs485.o"
+"..\obj\core_cm3.o"
+"..\obj\startup_mh210x.o"
+"..\obj\misc.o"
+"..\obj\mh210x_rcc.o"
+"..\obj\mh210x_gpio.o"
+"..\obj\mh210x_usart.o"
+--library_type=microlib --strict --scatter "..\OBJ\GPIO.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\GPIO.map" -o ..\OBJ\GPIO.axf
